@@ -1,0 +1,35 @@
+# Endpoint registry: single source of truth for paths, models, and schema ids.
+# No secrets here; use env (e.g. HF_TOKEN) for tokens.
+# Python port uses runtime: transformers.
+
+preload_endpoints:
+  - sentiment
+
+experiment_allowed_tasks:
+  - sentiment-analysis
+  - zero-shot-classification
+
+experiment_allowed_models:
+  - distilbert-base-uncased-finetuned-sst-2-english
+  - typeform/distilbert-base-uncased-mnli
+
+endpoints:
+  - id: sentiment
+    path: /v1/classify/sentiment
+    method: POST
+    runtime: transformers
+    task: sentiment-analysis
+    model: distilbert-base-uncased-finetuned-sst-2-english
+    request_schema: sentiment-v1
+    response_schema: sentiment-response-v1
+    description: Classify text sentiment (positive/negative).
+
+  - id: topic
+    path: /v1/classify/topic
+    method: POST
+    runtime: transformers
+    task: zero-shot-classification
+    model: typeform/distilbert-base-uncased-mnli
+    request_schema: topic-v1
+    response_schema: topic-response-v1
+    description: Classify text into custom labels (e.g. cryptocurrency, other).
